@@ -1,0 +1,1092 @@
+g++ -c -pipe -march=armv8-a -mtune=cortex-a72 -std=c++17 -O2 -g -Wall -W -D_REENTRANT -fPIC -DQT_DEPRECATED_WARNINGS -DQT_DEPRECATED_WARNINGS -DUSE_OPENCV_CAMERA -DEIGEN_MPL2_ONLY -DUSE_OPENCV_CAMERA -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I../../code -I. -isystem /usr/local/include/opencv4 -I/usr/local/cuda-11.4/targets/aarch64-linux/include -isystem /usr/include/aarch64-linux-gnu -isystem /usr/include/eigen3 -I../../../../include/ -isystem /usr/include/aarch64-linux-gnu/qt5 -isystem /usr/include/aarch64-linux-gnu/qt5/QtWidgets -isystem /usr/include/aarch64-linux-gnu/qt5/QtGui -isystem /usr/include/aarch64-linux-gnu/qt5/QtCore -I. -I. -I/usr/lib/aarch64-linux-gnu/qt5/mkspecs/linux-g++ -o main.o ../main.cpp
+g++ -c -pipe -march=armv8-a -mtune=cortex-a72 -std=c++17 -O2 -g -Wall -W -D_REENTRANT -fPIC -DQT_DEPRECATED_WARNINGS -DQT_DEPRECATED_WARNINGS -DUSE_OPENCV_CAMERA -DEIGEN_MPL2_ONLY -DUSE_OPENCV_CAMERA -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I../../code -I. -isystem /usr/local/include/opencv4 -I/usr/local/cuda-11.4/targets/aarch64-linux/include -isystem /usr/include/aarch64-linux-gnu -isystem /usr/include/eigen3 -I../../../../include/ -isystem /usr/include/aarch64-linux-gnu/qt5 -isystem /usr/include/aarch64-linux-gnu/qt5/QtWidgets -isystem /usr/include/aarch64-linux-gnu/qt5/QtGui -isystem /usr/include/aarch64-linux-gnu/qt5/QtCore -I. -I. -I/usr/lib/aarch64-linux-gnu/qt5/mkspecs/linux-g++ -o mainwindow.o ../mainwindow.cpp
+g++ -c -pipe -march=armv8-a -mtune=cortex-a72 -std=c++17 -O2 -g -Wall -W -D_REENTRANT -fPIC -DQT_DEPRECATED_WARNINGS -DQT_DEPRECATED_WARNINGS -DUSE_OPENCV_CAMERA -DEIGEN_MPL2_ONLY -DUSE_OPENCV_CAMERA -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I../../code -I. -isystem /usr/local/include/opencv4 -I/usr/local/cuda-11.4/targets/aarch64-linux/include -isystem /usr/include/aarch64-linux-gnu -isystem /usr/include/eigen3 -I../../../../include/ -isystem /usr/include/aarch64-linux-gnu/qt5 -isystem /usr/include/aarch64-linux-gnu/qt5/QtWidgets -isystem /usr/include/aarch64-linux-gnu/qt5/QtGui -isystem /usr/include/aarch64-linux-gnu/qt5/QtCore -I. -I. -I/usr/lib/aarch64-linux-gnu/qt5/mkspecs/linux-g++ -o mybusinessprocess.o ../mybusinessprocess.cpp
+g++ -c -pipe -march=armv8-a -mtune=cortex-a72 -std=c++17 -O2 -g -Wall -W -D_REENTRANT -fPIC -DQT_DEPRECATED_WARNINGS -DQT_DEPRECATED_WARNINGS -DUSE_OPENCV_CAMERA -DEIGEN_MPL2_ONLY -DUSE_OPENCV_CAMERA -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I../../code -I. -isystem /usr/local/include/opencv4 -I/usr/local/cuda-11.4/targets/aarch64-linux/include -isystem /usr/include/aarch64-linux-gnu -isystem /usr/include/eigen3 -I../../../../include/ -isystem /usr/include/aarch64-linux-gnu/qt5 -isystem /usr/include/aarch64-linux-gnu/qt5/QtWidgets -isystem /usr/include/aarch64-linux-gnu/qt5/QtGui -isystem /usr/include/aarch64-linux-gnu/qt5/QtCore -I. -I. -I/usr/lib/aarch64-linux-gnu/qt5/mkspecs/linux-g++ -o BYTETracker.o ../BYTETracker.cpp
+../mybusinessprocess.cpp:8:1: error: ‘BusinessProcess’ does not name a type; did you mean ‘mybusinessprocess’?
+    8 | BusinessProcess::BusinessProcess(int cameraId, CameraType type, QObject* parent)
+      | ^~~~~~~~~~~~~~~
+      | mybusinessprocess
+../mybusinessprocess.cpp:20:1: error: ‘BusinessProcess’ does not name a type; did you mean ‘mybusinessprocess’?
+   20 | BusinessProcess::BusinessProcess(QObject* parent)
+      | ^~~~~~~~~~~~~~~
+      | mybusinessprocess
+../mybusinessprocess.cpp:26:1: error: ‘BusinessProcess’ does not name a type; did you mean ‘mybusinessprocess’?
+   26 | BusinessProcess::~BusinessProcess()
+      | ^~~~~~~~~~~~~~~
+      | mybusinessprocess
+../mybusinessprocess.cpp:35:6: error: ‘BusinessProcess’ has not been declared
+   35 | void BusinessProcess::handleMouseClick(int x, int y) {
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp: In function ‘void handleMouseClick(int, int)’:
+../mybusinessprocess.cpp:36:38: error: ‘m_clickMutex’ was not declared in this scope
+   36 |     std::lock_guard<std::mutex> lock(m_clickMutex);
+      |                                      ^~~~~~~~~~~~
+../mybusinessprocess.cpp:37:5: error: ‘m_clickedPoint’ was not declared in this scope
+   37 |     m_clickedPoint = cv::Point(x, y);
+      |     ^~~~~~~~~~~~~~
+../mybusinessprocess.cpp:38:5: error: ‘m_hasNewClick’ was not declared in this scope
+   38 |     m_hasNewClick = true;
+      |     ^~~~~~~~~~~~~
+../mybusinessprocess.cpp:39:5: error: ‘m_trackedId’ was not declared in this scope
+   39 |     m_trackedId = -1;  // 重置跟踪ID，准备选择新目标
+      |     ^~~~~~~~~~~
+../mybusinessprocess.cpp: At global scope:
+../mybusinessprocess.cpp:44:6: error: ‘BusinessProcess’ has not been declared
+   44 | void BusinessProcess::ImageCallBack(unsigned char* pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser)
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:44:59: error: ‘MV_FRAME_OUT_INFO_EX’ has not been declared
+   44 | void BusinessProcess::ImageCallBack(unsigned char* pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser)
+      |                                                           ^~~~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp: In function ‘void ImageCallBack(unsigned char*, int*, void*)’:
+../mybusinessprocess.cpp:46:5: error: ‘BusinessProcess’ was not declared in this scope; did you mean ‘mybusinessprocess’?
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |     ^~~~~~~~~~~~~~~
+      |     mybusinessprocess
+../mybusinessprocess.cpp:46:22: error: ‘p’ was not declared in this scope
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |                      ^
+../mybusinessprocess.cpp:46:38: error: ‘BusinessProcess’ does not name a type; did you mean ‘mybusinessprocess’?
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |                                      ^~~~~~~~~~~~~~~
+      |                                      mybusinessprocess
+../mybusinessprocess.cpp:46:53: error: expected ‘>’ before ‘*’ token
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |                                                     ^
+../mybusinessprocess.cpp:46:53: error: expected ‘(’ before ‘*’ token
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |                                                     ^
+      |                                                     (
+../mybusinessprocess.cpp:46:54: error: expected primary-expression before ‘>’ token
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |                                                      ^
+../mybusinessprocess.cpp:46:62: error: expected ‘)’ before ‘;’ token
+   46 |     BusinessProcess* p = static_cast<BusinessProcess*>(pUser);
+      |                                                              ^
+      |                                                              )
+../mybusinessprocess.cpp:50:40: error: request for member ‘nHeight’ in ‘* pFrameInfo’, which is of non-class type ‘int’
+   50 |         cv::Mat bayerImage(pFrameInfo->nHeight, pFrameInfo->nWidth, CV_8UC1, pData);
+      |                                        ^~~~~~~
+../mybusinessprocess.cpp:50:61: error: request for member ‘nWidth’ in ‘* pFrameInfo’, which is of non-class type ‘int’
+   50 |         cv::Mat bayerImage(pFrameInfo->nHeight, pFrameInfo->nWidth, CV_8UC1, pData);
+      |                                                             ^~~~~~
+../mybusinessprocess.cpp: At global scope:
+../mybusinessprocess.cpp:213:6: error: ‘BusinessProcess’ has not been declared
+  213 | void BusinessProcess::NarrowFOVDetectThread(BusinessProcess* p) {
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:213:45: error: variable or field ‘NarrowFOVDetectThread’ declared void
+  213 | void BusinessProcess::NarrowFOVDetectThread(BusinessProcess* p) {
+      |                                             ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:213:45: error: ‘BusinessProcess’ was not declared in this scope; did you mean ‘mybusinessprocess’?
+  213 | void BusinessProcess::NarrowFOVDetectThread(BusinessProcess* p) {
+      |                                             ^~~~~~~~~~~~~~~
+      |                                             mybusinessprocess
+../mybusinessprocess.cpp:213:62: error: ‘p’ was not declared in this scope
+  213 | void BusinessProcess::NarrowFOVDetectThread(BusinessProcess* p) {
+      |                                                              ^
+../mybusinessprocess.cpp:501:6: error: ‘BusinessProcess’ has not been declared
+  501 | void BusinessProcess::WideFOVDetectThread(BusinessProcess* p) {
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:501:43: error: variable or field ‘WideFOVDetectThread’ declared void
+  501 | void BusinessProcess::WideFOVDetectThread(BusinessProcess* p) {
+      |                                           ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:501:43: error: ‘BusinessProcess’ was not declared in this scope; did you mean ‘mybusinessprocess’?
+  501 | void BusinessProcess::WideFOVDetectThread(BusinessProcess* p) {
+      |                                           ^~~~~~~~~~~~~~~
+      |                                           mybusinessprocess
+../mybusinessprocess.cpp:501:60: error: ‘p’ was not declared in this scope
+  501 | void BusinessProcess::WideFOVDetectThread(BusinessProcess* p) {
+      |                                                            ^
+../mybusinessprocess.cpp:792:6: error: ‘BusinessProcess’ has not been declared
+  792 | void BusinessProcess::startVideoProcessing(const std::string& videoPath) {
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp: In function ‘void startVideoProcessing(const string&)’:
+../mybusinessprocess.cpp:793:9: error: ‘m_running’ was not declared in this scope
+  793 |     if (m_running) {
+      |         ^~~~~~~~~
+../mybusinessprocess.cpp:794:9: error: ‘stopVideoProcessing’ was not declared in this scope; did you mean ‘startVideoProcessing’?
+  794 |         stopVideoProcessing();  // 强制停止当前线程
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         startVideoProcessing
+../mybusinessprocess.cpp:797:5: error: ‘m_videoPath’ was not declared in this scope; did you mean ‘videoPath’?
+  797 |     m_videoPath = videoPath;
+      |     ^~~~~~~~~~~
+      |     videoPath
+../mybusinessprocess.cpp:798:5: error: ‘m_running’ was not declared in this scope
+  798 |     m_running = true;
+      |     ^~~~~~~~~
+../mybusinessprocess.cpp:799:5: error: ‘m_processingThread’ was not declared in this scope
+  799 |     m_processingThread = std::thread(&BusinessProcess::videoProcessingThread, this);
+      |     ^~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:799:31: error: ‘thread’ is not a member of ‘std’
+  799 |     m_processingThread = std::thread(&BusinessProcess::videoProcessingThread, this);
+      |                               ^~~~~~
+../mybusinessprocess.cpp:2:1: note: ‘std::thread’ is defined in header ‘<thread>’; did you forget to ‘#include <thread>’?
+    1 | #include"mybusinessprocess.h"
+  +++ |+#include <thread>
+    2 | #include <atomic>
+../mybusinessprocess.cpp:799:39: error: ‘BusinessProcess’ has not been declared
+  799 |     m_processingThread = std::thread(&BusinessProcess::videoProcessingThread, this);
+      |                                       ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:799:79: error: invalid use of ‘this’ in non-member function
+  799 |     m_processingThread = std::thread(&BusinessProcess::videoProcessingThread, this);
+      |                                                                               ^~~~
+../mybusinessprocess.cpp: At global scope:
+../mybusinessprocess.cpp:801:6: error: ‘BusinessProcess’ has not been declared
+  801 | void BusinessProcess::stopVideoProcessing() {
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp: In function ‘void stopVideoProcessing()’:
+../mybusinessprocess.cpp:802:10: error: ‘m_running’ was not declared in this scope
+  802 |     if (!m_running) return;
+      |          ^~~~~~~~~
+../mybusinessprocess.cpp:803:5: error: ‘m_running’ was not declared in this scope
+  803 |     m_running = false;  // 通知线程退出
+      |     ^~~~~~~~~
+../mybusinessprocess.cpp:805:9: error: ‘m_processingThread’ was not declared in this scope
+  805 |     if (m_processingThread.joinable()) {
+      |         ^~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp: At global scope:
+../mybusinessprocess.cpp:809:6: error: ‘BusinessProcess’ has not been declared
+  809 | void BusinessProcess::videoProcessingThread()
+      |      ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp: In function ‘void videoProcessingThread()’:
+../mybusinessprocess.cpp:811:30: error: ‘m_videoPath’ was not declared in this scope
+  811 |     cv::VideoCapture capture(m_videoPath);
+      |                              ^~~~~~~~~~~
+../mybusinessprocess.cpp:817:5: error: ‘cudaSetDevice’ was not declared in this scope
+  817 |     cudaSetDevice(0);
+      |     ^~~~~~~~~~~~~
+../mybusinessprocess.cpp:818:5: error: ‘cudaDeviceProp’ was not declared in this scope
+  818 |     cudaDeviceProp prop;
+      |     ^~~~~~~~~~~~~~
+../mybusinessprocess.cpp:819:30: error: ‘prop’ was not declared in this scope
+  819 |     cudaGetDeviceProperties(&prop, 0);
+      |                              ^~~~
+../mybusinessprocess.cpp:819:5: error: ‘cudaGetDeviceProperties’ was not declared in this scope
+  819 |     cudaGetDeviceProperties(&prop, 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:825:21: error: ‘nvinfer1’ was not declared in this scope
+  825 |     std::shared_ptr<nvinfer1::IExecutionContext> context = creatContext(enginePath);
+      |                     ^~~~~~~~
+../mybusinessprocess.cpp:825:48: error: template argument 1 is invalid
+  825 |     std::shared_ptr<nvinfer1::IExecutionContext> context = creatContext(enginePath);
+      |                                                ^
+../mybusinessprocess.cpp:825:60: error: ‘creatContext’ was not declared in this scope
+  825 |     std::shared_ptr<nvinfer1::IExecutionContext> context = creatContext(enginePath);
+      |                                                            ^~~~~~~~~~~~
+../mybusinessprocess.cpp:828:5: error: ‘cudaStream_t’ was not declared in this scope
+  828 |     cudaStream_t inferStream, memcpyStream;
+      |     ^~~~~~~~~~~~
+../mybusinessprocess.cpp:829:23: error: ‘inferStream’ was not declared in this scope
+  829 |     cudaStreamCreate(&inferStream);
+      |                       ^~~~~~~~~~~
+../mybusinessprocess.cpp:829:5: error: ‘cudaStreamCreate’ was not declared in this scope
+  829 |     cudaStreamCreate(&inferStream);
+      |     ^~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:830:23: error: ‘memcpyStream’ was not declared in this scope
+  830 |     cudaStreamCreate(&memcpyStream);
+      |                       ^~~~~~~~~~~~
+../mybusinessprocess.cpp:836:5: error: ‘cudaMalloc’ was not declared in this scope; did you mean ‘calloc’?
+  836 |     cudaMalloc(&inputSrcDevice, 3 * input_size * input_size * sizeof(float));
+      |     ^~~~~~~~~~
+      |     calloc
+../mybusinessprocess.cpp:859:5: error: ‘BYTETracker’ was not declared in this scope
+  859 |     BYTETracker bytetracker(NUM_CLASSES, 60, TRACK_BUFFER, HIGH_DET_THRESH, NEW_TRACK_THRESH, HIGH_MATCH_THRESH, LOW_MATCH_THRESH, UNCONFIRMED_MATCH_THRESH);
+      |     ^~~~~~~~~~~
+../mybusinessprocess.cpp:861:5: error: ‘bytetracker’ was not declared in this scope
+  861 |     bytetracker.initMappings();
+      |     ^~~~~~~~~~~
+../mybusinessprocess.cpp:868:12: error: ‘m_running’ was not declared in this scope
+  868 |     while (m_running && capture.read(frame)) {
+      |            ^~~~~~~~~
+../mybusinessprocess.cpp:879:9: error: ‘imgQueue’ was not declared in this scope; did you mean ‘QQueue’?
+  879 |         imgQueue.push_back(resizedFrame.clone());
+      |         ^~~~~~~~
+      |         QQueue
+../mybusinessprocess.cpp:880:9: error: ‘imgQueue1’ was not declared in this scope
+  880 |         imgQueue1.push_back(img.clone());
+      |         ^~~~~~~~~
+../mybusinessprocess.cpp:881:43: error: ‘imageMutex’ was not declared in this scope
+  881 |         std::unique_lock<std::mutex> lock(imageMutex);
+      |                                           ^~~~~~~~~~
+../mybusinessprocess.cpp:892:9: error: ‘preProcess’ was not declared in this scope
+  892 |         preProcess(resizedFrame, input_size, &factor, inputData);
+      |         ^~~~~~~~~~
+../mybusinessprocess.cpp:894:25: error: ‘cudaMemcpyHostToDevice’ was not declared in this scope
+  894 |                         cudaMemcpyHostToDevice, memcpyStream);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:893:9: error: ‘cudaMemcpyAsync’ was not declared in this scope
+  893 |         cudaMemcpyAsync(inputSrcDevice, inputData.data(), 3 * input_size * input_size * sizeof(float),
+      |         ^~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:901:16: error: base operand of ‘->’ is not a pointer
+  901 |         context->enqueueV2((void**)bindings, inferStream, nullptr);
+      |                ^~
+../mybusinessprocess.cpp:903:25: error: ‘cudaMemcpyDeviceToHost’ was not declared in this scope
+  903 |                         cudaMemcpyDeviceToHost, memcpyStream);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:907:9: error: ‘cudaStreamSynchronize’ was not declared in this scope
+  907 |         cudaStreamSynchronize(memcpyStream);
+      |         ^~~~~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:909:21: error: ‘DetResult’ was not declared in this scope
+  909 |         std::vector<DetResult> result = postProcess(output_data.data(), factor, 300);
+      |                     ^~~~~~~~~
+../mybusinessprocess.cpp:909:30: error: template argument 1 is invalid
+  909 |         std::vector<DetResult> result = postProcess(output_data.data(), factor, 300);
+      |                              ^
+../mybusinessprocess.cpp:909:30: error: template argument 2 is invalid
+../mybusinessprocess.cpp:909:41: error: ‘postProcess’ was not declared in this scope
+  909 |         std::vector<DetResult> result = postProcess(output_data.data(), factor, 300);
+      |                                         ^~~~~~~~~~~
+../mybusinessprocess.cpp:916:30: error: template argument 2 is invalid
+  916 |         std::vector<DetResult> objects;
+      |                              ^
+../mybusinessprocess.cpp:917:23: error: expected ‘;’ before ‘dr’
+  917 |         for (DetResult dr : result)
+      |                       ^~~
+      |                       ;
+../mybusinessprocess.cpp:922:21: error: ‘STrack’ was not declared in this scope
+  922 |         std::vector<STrack> output_stracks;
+      |                     ^~~~~~
+../mybusinessprocess.cpp:922:27: error: template argument 1 is invalid
+  922 |         std::vector<STrack> output_stracks;
+      |                           ^
+../mybusinessprocess.cpp:922:27: error: template argument 2 is invalid
+../mybusinessprocess.cpp:922:43: error: expected initializer before ‘;’ token
+  922 |         std::vector<STrack> output_stracks;
+      |                                           ^
+../mybusinessprocess.cpp:923:45: error: template argument 2 is invalid
+  923 |         std::unordered_map<int, std::vector<STrack>> output_stracks_dict;
+      |                                             ^~~~~~
+../mybusinessprocess.cpp:923:51: error: template argument 2 is invalid
+  923 |         std::unordered_map<int, std::vector<STrack>> output_stracks_dict;
+      |                                                   ^~
+../mybusinessprocess.cpp:923:51: error: template argument 5 is invalid
+../mybusinessprocess.cpp:923:53: error: expected ‘)’ before ‘output_stracks_dict’
+  923 |         std::unordered_map<int, std::vector<STrack>> output_stracks_dict;
+      |                                                     ^~~~~~~~~~~~~~~~~~~~
+      |                                                     )
+../mybusinessprocess.cpp:917:13: note: to match this ‘(’
+  917 |         for (DetResult dr : result)
+      |             ^
+../mybusinessprocess.cpp:923:54: error: ‘output_stracks_dict’ was not declared in this scope; did you mean ‘output_stracks’?
+  923 |         std::unordered_map<int, std::vector<STrack>> output_stracks_dict;
+      |                                                      ^~~~~~~~~~~~~~~~~~~
+      |                                                      output_stracks
+../mybusinessprocess.cpp:922:29: warning: unused variable ‘output_stracks’ [-Wunused-variable]
+  922 |         std::vector<STrack> output_stracks;
+      |                             ^~~~~~~~~~~~~~
+../mybusinessprocess.cpp:937:13: error: ‘output_stracks’ was not declared in this scope
+  937 |             output_stracks = bytetracker.update(objects);
+      |             ^~~~~~~~~~~~~~
+../mybusinessprocess.cpp:943:13: error: ‘output_stracks_dict’ was not declared in this scope
+  943 |             output_stracks_dict = bytetracker.updateMCMOT(result);
+      |             ^~~~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:947:14: error: ‘frameProcessed’ was not declared in this scope
+  947 |         emit frameProcessed(img);
+      |              ^~~~~~~~~~~~~~
+../mybusinessprocess.cpp:931:13: warning: unused variable ‘targetX’ [-Wunused-variable]
+  931 |         int targetX = -1;  // 默认无效坐标
+      |             ^~~~~~~
+../mybusinessprocess.cpp:932:13: warning: unused variable ‘targetY’ [-Wunused-variable]
+  932 |         int targetY = -1;
+      |             ^~~~~~~
+../mybusinessprocess.cpp:933:13: warning: unused variable ‘frameCenterX’ [-Wunused-variable]
+  933 |         int frameCenterX = img.cols / 2;
+      |             ^~~~~~~~~~~~
+../mybusinessprocess.cpp:934:13: warning: unused variable ‘frameCenterY’ [-Wunused-variable]
+  934 |         int frameCenterY = img.rows / 2;
+      |             ^~~~~~~~~~~~
+../mybusinessprocess.cpp:951:5: error: ‘cudaFree’ was not declared in this scope
+  951 |     cudaFree(inputSrcDevice);
+      |     ^~~~~~~~
+../mybusinessprocess.cpp:953:5: error: ‘cudaStreamDestroy’ was not declared in this scope
+  953 |     cudaStreamDestroy(inferStream);
+      |     ^~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:956:10: error: ‘finished’ was not declared in this scope
+  956 |     emit finished();
+      |          ^~~~~~~~
+../mybusinessprocess.cpp:848:15: warning: unused variable ‘TRACK_BUFFER’ [-Wunused-variable]
+  848 |     const int TRACK_BUFFER = 240;  // frame number of tracking states buffers
+      |               ^~~~~~~~~~~~
+../mybusinessprocess.cpp:852:17: warning: unused variable ‘NEW_TRACK_THRESH’ [-Wunused-variable]
+  852 |     const float NEW_TRACK_THRESH(HIGH_DET_THRESH + 0.1f);   // > m_high_thresh as new track
+      |                 ^~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:855:17: warning: unused variable ‘HIGH_MATCH_THRESH’ [-Wunused-variable]
+  855 |     const float HIGH_MATCH_THRESH(0.8f);  // 0.8f first match threshold
+      |                 ^~~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:856:17: warning: unused variable ‘LOW_MATCH_THRESH’ [-Wunused-variable]
+  856 |     const float LOW_MATCH_THRESH(0.5f);  // 0.5f second match threshold
+      |                 ^~~~~~~~~~~~~~~~
+../mybusinessprocess.cpp:857:17: warning: unused variable ‘UNCONFIRMED_MATCH_THRESH’ [-Wunused-variable]
+  857 |     const float UNCONFIRMED_MATCH_THRESH(0.7f);  // 0.7: unconfirmed track match to remain dets
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+make: *** [Makefile:528：mybusinessprocess.o] 错误 1
+make: *** 正在等待未完成的任务....
+In file included from ../mainwindow.h:20,
+                 from ../main.cpp:1:
+../BYTETracker.h:37:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   37 |  vector<STrack> update(const vector<DetResult>& objects);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:41:2: error: ‘Scalar’ does not name a type
+   41 |  Scalar get_color(int idx);
+      |  ^~~~~~
+In file included from ../mainwindow.h:20,
+                 from ../main.cpp:1:
+../BYTETracker.h:49:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   49 |  vector<STrack*> joint_stracks(vector<STrack*> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:50:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   50 |  vector<STrack> joint_stracks(vector<STrack> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:52:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   52 |  vector<STrack> sub_stracks(vector<STrack> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:53:32: error: ‘vector’ has not been declared
+   53 |  void remove_duplicate_stracks(vector<STrack> &resa, vector<STrack> &resb, vector<STrack> &stracksa, vector<STrack> &stracksb);
+      |                                ^~~~~~
+../BYTETracker.h:53:38: error: expected ‘,’ or ‘...’ before ‘<’ token
+   53 |  void remove_duplicate_stracks(vector<STrack> &resa, vector<STrack> &resb, vector<STrack> &stracksa, vector<STrack> &stracksb);
+      |                                      ^
+../BYTETracker.h:55:25: error: ‘vector’ has not been declared
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |                         ^~~~~~
+../BYTETracker.h:55:31: error: expected ‘,’ or ‘...’ before ‘<’ token
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |                               ^
+../BYTETracker.h:57:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   57 |  vector<vector<float> > iou_distance(vector<STrack*> &atracks, vector<STrack> &btracks, int &dist_size, int &dist_size_size);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:58:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   58 |  vector<vector<float> > iou_distance(vector<STrack> &atracks, vector<STrack> &btracks);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:59:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   59 |  vector<vector<float> > ious(vector<vector<float> > &atlbrs, vector<vector<float> > &btlbrs);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:61:24: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   61 |     double lapjv(const vector<vector<float> > &cost, vector<int> &rowsol, vector<int> &colsol,
+      |                        ^~~~~~
+      |                        QVector
+../BYTETracker.h:61:30: error: expected ‘,’ or ‘...’ before ‘<’ token
+   61 |     double lapjv(const vector<vector<float> > &cost, vector<int> &rowsol, vector<int> &colsol,
+      |                              ^
+In file included from ../main.cpp:1:
+../mainwindow.h:48:5: error: ‘YoloV10TensorRT’ does not name a type
+   48 |     YoloV10TensorRT yolo;
+      |     ^~~~~~~~~~~~~~~
+In file included from ../BYTETracker.cpp:1:
+../BYTETracker.h:37:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   37 |  vector<STrack> update(const vector<DetResult>& objects);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:41:2: error: ‘Scalar’ does not name a type
+   41 |  Scalar get_color(int idx);
+      |  ^~~~~~
+In file included from ../BYTETracker.cpp:1:
+../BYTETracker.h:49:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   49 |  vector<STrack*> joint_stracks(vector<STrack*> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:50:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   50 |  vector<STrack> joint_stracks(vector<STrack> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:52:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   52 |  vector<STrack> sub_stracks(vector<STrack> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:53:32: error: ‘vector’ has not been declared
+   53 |  void remove_duplicate_stracks(vector<STrack> &resa, vector<STrack> &resb, vector<STrack> &stracksa, vector<STrack> &stracksb);
+      |                                ^~~~~~
+../BYTETracker.h:53:38: error: expected ‘,’ or ‘...’ before ‘<’ token
+   53 |  void remove_duplicate_stracks(vector<STrack> &resa, vector<STrack> &resb, vector<STrack> &stracksa, vector<STrack> &stracksb);
+      |                                      ^
+../BYTETracker.h:55:25: error: ‘vector’ has not been declared
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |                         ^~~~~~
+../BYTETracker.h:55:31: error: expected ‘,’ or ‘...’ before ‘<’ token
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |                               ^
+../BYTETracker.h:57:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   57 |  vector<vector<float> > iou_distance(vector<STrack*> &atracks, vector<STrack> &btracks, int &dist_size, int &dist_size_size);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:58:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   58 |  vector<vector<float> > iou_distance(vector<STrack> &atracks, vector<STrack> &btracks);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:59:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   59 |  vector<vector<float> > ious(vector<vector<float> > &atlbrs, vector<vector<float> > &btlbrs);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:61:24: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   61 |     double lapjv(const vector<vector<float> > &cost, vector<int> &rowsol, vector<int> &colsol,
+      |                        ^~~~~~
+      |                        QVector
+../BYTETracker.h:61:30: error: expected ‘,’ or ‘...’ before ‘<’ token
+   61 |     double lapjv(const vector<vector<float> > &cost, vector<int> &rowsol, vector<int> &colsol,
+      |                              ^
+../BYTETracker.cpp:7:8: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+    7 | static vector<string> CLASSES{
+      |        ^~~~~~
+      |        QVector
+../BYTETracker.cpp: In constructor ‘BYTETracker::BYTETracker(const int&, const int&, const int&, const float&, const float&, const float&, const float&, const float&)’:
+../BYTETracker.cpp:14:37: warning: unused parameter ‘frame_rate’ [-Wunused-parameter]
+   14 |                          const int& frame_rate,
+      |                          ~~~~~~~~~~~^~~~~~~~~~
+../BYTETracker.cpp: In member function ‘std::unordered_map<int, std::vector<STrack> > BYTETracker::updateMCMOT(std::vector<DetResult>&)’:
+../BYTETracker.cpp:69:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<DetResult>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   69 |         for (int i = 0; i < objects.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~
+../BYTETracker.cpp:105:9: error: ‘vector’ was not declared in this scope
+  105 |         vector<STrack> cls_dets;
+      |         ^~~~~~
+../BYTETracker.cpp:105:9: note: suggested alternatives:
+In file included from /usr/include/c++/9/vector:67,
+                 from ../STrack.h:3,
+                 from ../BYTETracker.h:3,
+                 from ../BYTETracker.cpp:1:
+/usr/include/c++/9/bits/stl_vector.h:386:11: note:   ‘std::vector’
+  386 |     class vector : protected _Vector_base<_Tp, _Alloc>
+      |           ^~~~~~
+In file included from ../STrack.h:3,
+                 from ../BYTETracker.h:3,
+                 from ../BYTETracker.cpp:1:
+/usr/include/c++/9/vector:90:13: note:   ‘std::pmr::vector’
+   90 |       using vector = std::vector<_Tp, polymorphic_allocator<_Tp>>;
+      |             ^~~~~~
+../BYTETracker.cpp:105:22: error: expected primary-expression before ‘>’ token
+  105 |         vector<STrack> cls_dets;
+      |                      ^
+../BYTETracker.cpp:105:24: error: ‘cls_dets’ was not declared in this scope; did you mean ‘cls_id_set’?
+  105 |         vector<STrack> cls_dets;
+      |                        ^~~~~~~~
+      |                        cls_id_set
+../BYTETracker.cpp:106:22: error: expected primary-expression before ‘>’ token
+  106 |         vector<STrack> cls_dets_low;
+      |                      ^
+../BYTETracker.cpp:106:24: error: ‘cls_dets_low’ was not declared in this scope
+  106 |         vector<STrack> cls_dets_low;
+      |                        ^~~~~~~~~~~~
+../BYTETracker.cpp:107:22: error: expected primary-expression before ‘>’ token
+  107 |         vector<STrack> cls_dets_remain;
+      |                      ^
+../BYTETracker.cpp:107:24: error: ‘cls_dets_remain’ was not declared in this scope
+  107 |         vector<STrack> cls_dets_remain;
+      |                        ^~~~~~~~~~~~~~~
+../BYTETracker.cpp:108:22: error: expected primary-expression before ‘>’ token
+  108 |         vector<STrack> cls_tracked_tracks_tmp;
+      |                      ^
+../BYTETracker.cpp:108:24: error: ‘cls_tracked_tracks_tmp’ was not declared in this scope; did you mean ‘m_tracked_stracks’?
+  108 |         vector<STrack> cls_tracked_tracks_tmp;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+      |                        m_tracked_stracks
+../BYTETracker.cpp:109:22: error: expected primary-expression before ‘>’ token
+  109 |         vector<STrack> cls_res_a, cls_res_b;
+      |                      ^
+../BYTETracker.cpp:109:24: error: ‘cls_res_a’ was not declared in this scope
+  109 |         vector<STrack> cls_res_a, cls_res_b;
+      |                        ^~~~~~~~~
+../BYTETracker.cpp:109:35: error: ‘cls_res_b’ was not declared in this scope
+  109 |         vector<STrack> cls_res_a, cls_res_b;
+      |                                   ^~~~~~~~~
+../BYTETracker.cpp:110:22: error: expected primary-expression before ‘*’ token
+  110 |         vector<STrack*> cls_unmatched_tracks;
+      |                      ^
+../BYTETracker.cpp:110:23: error: expected primary-expression before ‘>’ token
+  110 |         vector<STrack*> cls_unmatched_tracks;
+      |                       ^
+../BYTETracker.cpp:110:25: error: ‘cls_unmatched_tracks’ was not declared in this scope
+  110 |         vector<STrack*> cls_unmatched_tracks;
+      |                         ^~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:113:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<float> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  113 |         for (int i = 0; i < cls_bboxes.size(); ++i)
+      |                         ~~^~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:130:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  130 |         for (int i = 0; i < this->m_tracked_stracks_dict[cls_id].size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../mainwindow.h:20,
+                 from ../mainwindow.cpp:1:
+../BYTETracker.h:37:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   37 |  vector<STrack> update(const vector<DetResult>& objects);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.cpp:140:31: error: ‘joint_stracks’ was not declared in this scope; did you mean ‘lost_stracks’?
+  140 |         strack_pool[cls_id] = joint_stracks(tracked_stracks[cls_id], this->m_lost_stracks_dict[cls_id]);
+      |                               ^~~~~~~~~~~~~
+      |                               lost_stracks
+../BYTETracker.h:41:2: error: ‘Scalar’ does not name a type
+   41 |  Scalar get_color(int idx);
+      |  ^~~~~~
+In file included from ../mainwindow.h:20,
+                 from ../mainwindow.cpp:1:
+../BYTETracker.h:49:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   49 |  vector<STrack*> joint_stracks(vector<STrack*> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.cpp:145:17: error: ‘iou_distance’ was not declared in this scope
+  145 |         dists = iou_distance(strack_pool[cls_id], cls_dets, dist_size, dist_size_size);
+      |                 ^~~~~~~~~~~~
+../BYTETracker.h:50:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   50 |  vector<STrack> joint_stracks(vector<STrack> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.cpp:150:117: error: no matching function for call to ‘BYTETracker::linear_assignment(std::vector<std::vector<float> >&, int&, int&, float&, std::vector<std::vector<int> >&, std::vector<int>&, std::vector<int>&)’
+  150 |         linear_assignment(dists, dist_size, dist_size_size, this->m_high_match_thresh, matches, u_track, u_detection);
+      |                                                                                                                     ^
+In file included from ../BYTETracker.cpp:1:
+../BYTETracker.h:55:7: note: candidate: ‘void BYTETracker::linear_assignment(int)’
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |       ^~~~~~~~~~~~~~~~~
+../BYTETracker.h:55:7: note:   candidate expects 1 argument, 7 provided
+../BYTETracker.cpp:152:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  152 |         for (int i = 0; i < matches.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~
+../BYTETracker.cpp:169:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  169 |         for (int i = 0; i < u_detection.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:176:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  176 |         for (int i = 0; i < u_track.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~
+../BYTETracker.h:52:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   52 |  vector<STrack> sub_stracks(vector<STrack> &tlista, vector<STrack> &tlistb);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:53:32: error: ‘vector’ has not been declared
+   53 |  void remove_duplicate_stracks(vector<STrack> &resa, vector<STrack> &resb, vector<STrack> &stracksa, vector<STrack> &stracksb);
+      |                                ^~~~~~
+../BYTETracker.h:53:38: error: expected ‘,’ or ‘...’ before ‘<’ token
+   53 |  void remove_duplicate_stracks(vector<STrack> &resa, vector<STrack> &resb, vector<STrack> &stracksa, vector<STrack> &stracksb);
+      |                                      ^
+../BYTETracker.h:55:25: error: ‘vector’ has not been declared
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |                         ^~~~~~
+../BYTETracker.h:55:31: error: expected ‘,’ or ‘...’ before ‘<’ token
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |                               ^
+../BYTETracker.cpp:189:116: error: no matching function for call to ‘BYTETracker::linear_assignment(std::vector<std::vector<float> >&, int&, int&, float&, std::vector<std::vector<int> >&, std::vector<int>&, std::vector<int>&)’
+  189 |         linear_assignment(dists, dist_size, dist_size_size, this->m_low_match_thresh, matches, u_track, u_detection);
+      |                                                                                                                    ^
+In file included from ../BYTETracker.cpp:1:
+../BYTETracker.h:55:7: note: candidate: ‘void BYTETracker::linear_assignment(int)’
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |       ^~~~~~~~~~~~~~~~~
+../BYTETracker.h:55:7: note:   candidate expects 1 argument, 7 provided
+../BYTETracker.cpp:190:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  190 |         for (int i = 0; i < matches.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~
+../BYTETracker.cpp:206:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  206 |         for (int i = 0; i < u_track.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~
+../BYTETracker.cpp:226:130: error: no matching function for call to ‘BYTETracker::linear_assignment(std::vector<std::vector<float> >&, int&, int&, float&, std::vector<std::vector<int> >&, std::vector<int>&, std::vector<int>&)’
+  226 |         linear_assignment(dists, dist_size, dist_size_size, this->m_unconfirmed_match_thresh, matches, u_unconfirmed, u_detection);
+      |                                                                                                                                  ^
+In file included from ../BYTETracker.cpp:1:
+../BYTETracker.h:55:7: note: candidate: ‘void BYTETracker::linear_assignment(int)’
+   55 |  void linear_assignment(vector<vector<float> > &cost_matrix, int cost_matrix_size, int cost_matrix_size_size, float thresh,
+      |       ^~~~~~~~~~~~~~~~~
+../BYTETracker.h:55:7: note:   candidate expects 1 argument, 7 provided
+../BYTETracker.cpp:228:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  228 |         for (int i = 0; i < matches.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~
+../BYTETracker.h:57:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   57 |  vector<vector<float> > iou_distance(vector<STrack*> &atracks, vector<STrack> &btracks, int &dist_size, int &dist_size_size);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.cpp:236:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  236 |         for (int i = 0; i < u_unconfirmed.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:244:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  244 |         for (int i = 0; i < u_detection.size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:254:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  254 |         for (int i = 0; i < this->m_lost_stracks_dict[cls_id].size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:264:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  264 |         for (int i = 0; i < this->m_tracked_stracks_dict[cls_id].size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.h:58:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   58 |  vector<vector<float> > iou_distance(vector<STrack> &atracks, vector<STrack> &btracks);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.h:59:2: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   59 |  vector<vector<float> > ious(vector<vector<float> > &atlbrs, vector<vector<float> > &btlbrs);
+      |  ^~~~~~
+      |  QVector
+../BYTETracker.cpp:278:45: error: ‘sub_stracks’ was not declared in this scope; did you mean ‘u_track’?
+  278 |         this->m_lost_stracks_dict[cls_id] = sub_stracks(this->m_lost_stracks_dict[cls_id], this->m_tracked_stracks_dict[cls_id]);
+      |                                             ^~~~~~~~~~~
+      |                                             u_track
+../BYTETracker.cpp:279:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  279 |         for (int i = 0; i < lost_stracks[cls_id].size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:285:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  285 |         for (int i = 0; i < removed_stracks[cls_id].size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:298:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  298 |         for (int i = 0; i < this->m_tracked_stracks_dict[cls_id].size(); i++)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.h:61:24: error: ‘vector’ does not name a type; did you mean ‘QVector’?
+   61 |     double lapjv(const vector<vector<float> > &cost, vector<int> &rowsol, vector<int> &colsol,
+      |                        ^~~~~~
+      |                        QVector
+../BYTETracker.h:61:30: error: expected ‘,’ or ‘...’ before ‘<’ token
+   61 |     double lapjv(const vector<vector<float> > &cost, vector<int> &rowsol, vector<int> &colsol,
+      |                              ^
+../BYTETracker.cpp: At global scope:
+../BYTETracker.cpp:309:21: error: no declaration matches ‘std::vector<STrack> BYTETracker::update(const std::vector<DetResult>&)’
+  309 | std::vector<STrack> BYTETracker::update(const std::vector<DetResult>& objects)
+      |                     ^~~~~~~~~~~
+../BYTETracker.cpp:309:21: note: no functions named ‘std::vector<STrack> BYTETracker::update(const std::vector<DetResult>&)’
+In file included from ../BYTETracker.cpp:1:
+../BYTETracker.h:13:7: note: ‘class BYTETracker’ defined here
+   13 | class BYTETracker
+      |       ^~~~~~~~~~~
+../BYTETracker.cpp: In member function ‘void BYTETracker::initMappings()’:
+../BYTETracker.cpp:535:25: error: ‘CLASSES’ was not declared in this scope
+  535 |     for (int i = 0; i < CLASSES.size(); ++i)
+      |                         ^~~~~~~
+../BYTETracker.cpp: In member function ‘void BYTETracker::drawTrackSC(const std::vector<STrack>&, const int&, const int&, cv::Mat&)’:
+../BYTETracker.cpp:549:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  549 |     for (int i = 0; i < output_stracks.size(); ++i)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:551:37: error: ‘get_color’ is not a member of ‘BYTETracker’
+  551 |         cv::Scalar s = BYTETracker::get_color(output_stracks[i].track_id);
+      |                                     ^~~~~~~~~
+../BYTETracker.cpp:544:84: warning: unused parameter ‘num_frames’ [-Wunused-parameter]
+  544 | void BYTETracker::drawTrackSC(const std::vector<STrack>& output_stracks,const int& num_frames, const int& total_ms, cv::Mat& img)
+      |                                                                         ~~~~~~~~~~~^~~~~~~~~~
+../BYTETracker.cpp:544:107: warning: unused parameter ‘total_ms’ [-Wunused-parameter]
+  544 | void BYTETracker::drawTrackSC(const std::vector<STrack>& output_stracks,const int& num_frames, const int& total_ms, cv::Mat& img)
+      |                                                                                                ~~~~~~~~~~~^~~~~~~~
+../BYTETracker.cpp: In member function ‘void BYTETracker::drawTrackMC(const std::unordered_map<int, std::vector<STrack> >&, const int&, const int&, cv::Mat&)’:
+../BYTETracker.cpp:623:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<STrack>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  623 |         for (int i = 0; i < output_stracks.size(); ++i)
+      |                         ~~^~~~~~~~~~~~~~~~~~~~~~~
+../BYTETracker.cpp:625:41: error: ‘get_color’ is not a member of ‘BYTETracker’
+  625 |             cv::Scalar s = BYTETracker::get_color(output_stracks[i].track_id);
+      |                                         ^~~~~~~~~
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:48:5: error: ‘YoloV10TensorRT’ does not name a type
+   48 |     YoloV10TensorRT yolo;
+      |     ^~~~~~~~~~~~~~~
+../mainwindow.cpp: In constructor ‘MainWindow::MainWindow(QWidget*)’:
+../mainwindow.cpp:11:5: error: class ‘MainWindow’ does not have any field named ‘m_serialRunning’
+   11 |     m_serialRunning(false),
+      |     ^~~~~~~~~~~~~~~
+../mainwindow.cpp:12:5: error: class ‘MainWindow’ does not have any field named ‘m_hasClick’
+   12 |     m_hasClick(false),
+      |     ^~~~~~~~~~
+../mainwindow.cpp:13:5: error: class ‘MainWindow’ does not have any field named ‘m_videoProcessor’
+   13 |     m_videoProcessor(new BusinessProcess(this))
+      |     ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:13:26: error: expected type-specifier before ‘BusinessProcess’
+   13 |     m_videoProcessor(new BusinessProcess(this))
+      |                          ^~~~~~~~~~~~~~~
+../mainwindow.cpp:18:5: error: ‘applyTheme’ was not declared in this scope
+   18 |     applyTheme();
+      |     ^~~~~~~~~~
+../mainwindow.cpp:24:5: error: ‘setupButtonIcons’ was not declared in this scope
+   24 |     setupButtonIcons();
+      |     ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:27:5: error: ‘setupStatusIndicators’ was not declared in this scope
+   27 |     setupStatusIndicators();
+      |     ^~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:29:5: error: ‘setupStatusBar’ was not declared in this scope; did you mean ‘setStatusBar’?
+   29 |     setupStatusBar();
+      |     ^~~~~~~~~~~~~~
+      |     setStatusBar
+../mainwindow.cpp:34:5: error: ‘wideCamera’ was not declared in this scope
+   34 |     wideCamera = new BusinessProcess(0, BusinessProcess::WIDE_FOV, this);
+      |     ^~~~~~~~~~
+../mainwindow.cpp:34:22: error: expected type-specifier before ‘BusinessProcess’
+   34 |     wideCamera = new BusinessProcess(0, BusinessProcess::WIDE_FOV, this);
+      |                      ^~~~~~~~~~~~~~~
+../mainwindow.cpp:35:5: error: ‘narrowCamera’ was not declared in this scope
+   35 |     narrowCamera = new BusinessProcess(1, BusinessProcess::NARROW_FOV, this);
+      |     ^~~~~~~~~~~~
+../mainwindow.cpp:35:24: error: expected type-specifier before ‘BusinessProcess’
+   35 |     narrowCamera = new BusinessProcess(1, BusinessProcess::NARROW_FOV, this);
+      |                        ^~~~~~~~~~~~~~~
+../mainwindow.cpp:37:32: error: ‘sendimage’ is not a member of ‘MainWindow’
+   37 |     connect(this, &MainWindow::sendimage, wideCamera, &BusinessProcess::ImageCallBack);
+      |                                ^~~~~~~~~
+../mainwindow.cpp:37:56: error: ‘BusinessProcess’ has not been declared
+   37 |     connect(this, &MainWindow::sendimage, wideCamera, &BusinessProcess::ImageCallBack);
+      |                                                        ^~~~~~~~~~~~~~~
+../mainwindow.cpp:38:25: error: ‘BusinessProcess’ has not been declared
+   38 |     connect(wideCamera,&BusinessProcess::finishCamera, this, &MainWindow::showImage);
+      |                         ^~~~~~~~~~~~~~~
+../mainwindow.cpp:38:75: error: ‘showImage’ is not a member of ‘MainWindow’
+   38 |     connect(wideCamera,&BusinessProcess::finishCamera, this, &MainWindow::showImage);
+      |                                                                           ^~~~~~~~~
+../mainwindow.cpp:39:25: error: ‘BusinessProcess’ has not been declared
+   39 |     connect(wideCamera,&BusinessProcess::pushframe, this, &MainWindow::rtsp);
+      |                         ^~~~~~~~~~~~~~~
+../mainwindow.cpp:39:72: error: ‘rtsp’ is not a member of ‘MainWindow’
+   39 |     connect(wideCamera,&BusinessProcess::pushframe, this, &MainWindow::rtsp);
+      |                                                                        ^~~~
+../mainwindow.cpp:41:32: error: ‘sendimage’ is not a member of ‘MainWindow’
+   41 |     connect(this, &MainWindow::sendimage, narrowCamera, &BusinessProcess::ImageCallBack);
+      |                                ^~~~~~~~~
+../mainwindow.cpp:41:58: error: ‘BusinessProcess’ has not been declared
+   41 |     connect(this, &MainWindow::sendimage, narrowCamera, &BusinessProcess::ImageCallBack);
+      |                                                          ^~~~~~~~~~~~~~~
+../mainwindow.cpp:42:27: error: ‘BusinessProcess’ has not been declared
+   42 |     connect(narrowCamera,&BusinessProcess::finishCamera, this, &MainWindow::showImage);
+      |                           ^~~~~~~~~~~~~~~
+../mainwindow.cpp:42:77: error: ‘showImage’ is not a member of ‘MainWindow’
+   42 |     connect(narrowCamera,&BusinessProcess::finishCamera, this, &MainWindow::showImage);
+      |                                                                             ^~~~~~~~~
+../mainwindow.cpp:43:27: error: ‘BusinessProcess’ has not been declared
+   43 |     connect(narrowCamera,&BusinessProcess::pushframe, this, &MainWindow::rtsp);
+      |                           ^~~~~~~~~~~~~~~
+../mainwindow.cpp:43:74: error: ‘rtsp’ is not a member of ‘MainWindow’
+   43 |     connect(narrowCamera,&BusinessProcess::pushframe, this, &MainWindow::rtsp);
+      |                                                                          ^~~~
+../mainwindow.cpp: In lambda function:
+../mainwindow.cpp:47:5: error: ‘m_videoProcessor’ was not declared in this scope
+   47 |     m_videoProcessor->stopVideoProcessing();
+      |     ^~~~~~~~~~~~~~~~
+../mainwindow.cpp: In constructor ‘MainWindow::MainWindow(QWidget*)’:
+../mainwindow.cpp:57:13: error: ‘m_videoProcessor’ was not declared in this scope
+   57 |     connect(m_videoProcessor, &BusinessProcess::frameProcessed,this, &MainWindow::onFrameProcessed);
+      |             ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:57:32: error: ‘BusinessProcess’ has not been declared
+   57 |     connect(m_videoProcessor, &BusinessProcess::frameProcessed,this, &MainWindow::onFrameProcessed);
+      |                                ^~~~~~~~~~~~~~~
+../mainwindow.cpp:57:83: error: ‘onFrameProcessed’ is not a member of ‘MainWindow’
+   57 |     connect(m_videoProcessor, &BusinessProcess::frameProcessed,this, &MainWindow::onFrameProcessed);
+      |                                                                                   ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:58:32: error: ‘BusinessProcess’ has not been declared
+   58 |     connect(m_videoProcessor, &BusinessProcess::finished,this, &MainWindow::onProcessingFinished);
+      |                                ^~~~~~~~~~~~~~~
+../mainwindow.cpp:58:77: error: ‘onProcessingFinished’ is not a member of ‘MainWindow’
+   58 |     connect(m_videoProcessor, &BusinessProcess::finished,this, &MainWindow::onProcessingFinished);
+      |                                                                             ^~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:61:5: error: ‘m_trackModeGroup’ was not declared in this scope
+   61 |     m_trackModeGroup = new QButtonGroup(this);
+      |     ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:67:5: error: ‘m_isTrackingMode’ was not declared in this scope
+   67 |     m_isTrackingMode = false;
+      |     ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:70:74: error: ‘onTrackingModeToggled’ is not a member of ‘MainWindow’
+   70 |     connect(ui->trackingButton, &QPushButton::toggled,this, &MainWindow::onTrackingModeToggled);
+      |                                                                          ^~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:96:5: error: ‘start’ was not declared in this scope; did you mean ‘stat’?
+   96 |     start();
+      |     ^~~~~
+      |     stat
+../mainwindow.cpp: In lambda function:
+../mainwindow.cpp:102:17: error: ‘m_stDevList’ was not declared in this scope
+  102 |         memset(&m_stDevList, 0, sizeof(MV_CC_DEVICE_INFO_LIST));
+      |                 ^~~~~~~~~~~
+../mainwindow.cpp:102:40: error: ‘MV_CC_DEVICE_INFO_LIST’ was not declared in this scope
+  102 |         memset(&m_stDevList, 0, sizeof(MV_CC_DEVICE_INFO_LIST));
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:103:20: error: ‘CMvCamera’ has not been declared
+  103 |         int nRet = CMvCamera::EnumDevices(MV_GIGE_DEVICE | MV_USB_DEVICE, &m_stDevList);
+      |                    ^~~~~~~~~
+../mainwindow.cpp:103:43: error: ‘MV_GIGE_DEVICE’ was not declared in this scope
+  103 |         int nRet = CMvCamera::EnumDevices(MV_GIGE_DEVICE | MV_USB_DEVICE, &m_stDevList);
+      |                                           ^~~~~~~~~~~~~~
+../mainwindow.cpp:103:60: error: ‘MV_USB_DEVICE’ was not declared in this scope
+  103 |         int nRet = CMvCamera::EnumDevices(MV_GIGE_DEVICE | MV_USB_DEVICE, &m_stDevList);
+      |                                                            ^~~~~~~~~~~~~
+../mainwindow.cpp:104:13: error: ‘MV_OK’ was not declared in this scope
+  104 |         if (MV_OK != nRet)
+      |             ^~~~~
+../mainwindow.cpp:113:13: error: ‘MV_CC_DEVICE_INFO’ was not declared in this scope
+  113 |             MV_CC_DEVICE_INFO* pDeviceInfo = m_stDevList.pDeviceInfo[i];
+      |             ^~~~~~~~~~~~~~~~~
+../mainwindow.cpp:113:32: error: ‘pDeviceInfo’ was not declared in this scope
+  113 |             MV_CC_DEVICE_INFO* pDeviceInfo = m_stDevList.pDeviceInfo[i];
+      |                                ^~~~~~~~~~~
+../mainwindow.cpp:152:17: error: ‘ShowErrorMsg’ was not declared in this scope
+  152 |                 ShowErrorMsg("Unknown device enumerated", 0);
+      |                 ^~~~~~~~~~~~
+../mainwindow.cpp:159:13: error: ‘ShowErrorMsg’ was not declared in this scope
+  159 |             ShowErrorMsg("No device", 0);
+      |             ^~~~~~~~~~~~
+../mainwindow.cpp:166:21: error: ‘m_vecCameras’ was not declared in this scope
+  166 |             if (i < m_vecCameras.size() && m_vecCameras[i]) continue;
+      |                     ^~~~~~~~~~~~
+../mainwindow.cpp:168:13: error: ‘CMvCamera’ was not declared in this scope
+  168 |             CMvCamera* pCamera = new CMvCamera;
+      |             ^~~~~~~~~
+../mainwindow.cpp:168:24: error: ‘pCamera’ was not declared in this scope
+  168 |             CMvCamera* pCamera = new CMvCamera;
+      |                        ^~~~~~~
+../mainwindow.cpp:168:38: error: ‘CMvCamera’ does not name a type
+  168 |             CMvCamera* pCamera = new CMvCamera;
+      |                                      ^~~~~~~~~
+../mainwindow.cpp:169:62: error: ‘MV_OK’ was not declared in this scope
+  169 |             if (pCamera->Open(m_stDevList.pDeviceInfo[i]) == MV_OK) {
+      |                                                              ^~~~~
+../mainwindow.cpp:170:26: error: ‘m_vecCameras’ was not declared in this scope
+  170 |                 if (i >= m_vecCameras.size()) {
+      |                          ^~~~~~~~~~~~
+../mainwindow.cpp:172:21: error: ‘m_vecGrabbingStatus’ was not declared in this scope
+  172 |                     m_vecGrabbingStatus.resize(i + 1, false);
+      |                     ^~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:174:17: error: ‘m_vecCameras’ was not declared in this scope
+  174 |                 m_vecCameras[i] = pCamera;
+      |                 ^~~~~~~~~~~~
+../mainwindow.cpp:175:58: error: ‘MV_ACQ_MODE_CONTINUOUS’ was not declared in this scope
+  175 |                 pCamera->SetEnumValue("AcquisitionMode", MV_ACQ_MODE_CONTINUOUS);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:176:54: error: ‘MV_TRIGGER_MODE_OFF’ was not declared in this scope
+  176 |                 pCamera->SetEnumValue("TriggerMode", MV_TRIGGER_MODE_OFF);
+      |                                                      ^~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:186:53: error: ‘BusinessProcess’ has not been declared
+  186 |                     pCamera->RegisterImageCallBack(&BusinessProcess::ImageCallBack, wideCamera);
+      |                                                     ^~~~~~~~~~~~~~~
+../mainwindow.cpp:188:53: error: ‘BusinessProcess’ has not been declared
+  188 |                     pCamera->RegisterImageCallBack(&BusinessProcess::ImageCallBack, narrowCamera);
+      |                                                     ^~~~~~~~~~~~~~~
+../mainwindow.cpp:192:14: error: ‘m_vecCameras’ was not declared in this scope
+  192 |         if (!m_vecCameras.empty() && m_vecCameras[0]) {
+      |              ^~~~~~~~~~~~
+../mainwindow.cpp:193:13: error: ‘m_nCurrentDisplayIndex’ was not declared in this scope
+  193 |             m_nCurrentDisplayIndex = 0;
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:194:13: error: ‘m_pCurrentCamera’ was not declared in this scope
+  194 |             m_pCurrentCamera = m_vecCameras[0]; // 初始化当前显示相机
+      |             ^~~~~~~~~~~~~~~~
+../mainwindow.cpp:196:32: error: ‘m_vecCameras’ was not declared in this scope
+  196 |         for (size_t i = 0; i < m_vecCameras.size(); i++) {
+      |                                ^~~~~~~~~~~~
+../mainwindow.cpp:197:37: error: ‘m_vecGrabbingStatus’ was not declared in this scope
+  197 |             if (m_vecCameras[i] && !m_vecGrabbingStatus[i]) {
+      |                                     ^~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:202:9: error: ‘updateStatusIndicators’ was not declared in this scope
+  202 |         updateStatusIndicators();
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:203:9: error: ‘UpdateUI’ was not declared in this scope; did you mean ‘update’?
+  203 |         UpdateUI();
+      |         ^~~~~~~~
+      |         update
+../mainwindow.cpp: In lambda function:
+../mainwindow.cpp:206:32: error: ‘m_vecCameras’ was not declared in this scope
+  206 |         for (size_t i = 0; i < m_vecCameras.size(); i++) {
+      |                                ^~~~~~~~~~~~
+../mainwindow.cpp:207:36: error: ‘m_vecGrabbingStatus’ was not declared in this scope
+  207 |             if (m_vecCameras[i] && m_vecGrabbingStatus[i]) {
+      |                                    ^~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:211:13: error: ‘UpdateUI’ was not declared in this scope; did you mean ‘update’?
+  211 |             UpdateUI();
+      |             ^~~~~~~~
+      |             update
+../mainwindow.cpp:217:9: error: ‘updateStatusIndicators’ was not declared in this scope
+  217 |         updateStatusIndicators();
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:218:9: error: ‘UpdateUI’ was not declared in this scope; did you mean ‘update’?
+  218 |         UpdateUI();
+      |         ^~~~~~~~
+      |         update
+../mainwindow.cpp: In lambda function:
+../mainwindow.cpp:226:21: error: ‘m_nCurrentDisplayIndex’ was not declared in this scope
+  226 |                     m_nCurrentDisplayIndex = logicalCameraIndex;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp: In lambda function:
+../mainwindow.cpp:264:28: error: ‘m_nCurrentDisplayIndex’ was not declared in this scope
+  264 |         int currentIndex = m_nCurrentDisplayIndex;
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:265:49: error: ‘m_vecCameras’ was not declared in this scope
+  265 |         if (currentIndex < 0 || currentIndex >= m_vecCameras.size() || !m_vecCameras[currentIndex]) {
+      |                                                 ^~~~~~~~~~~~
+../mainwindow.cpp:266:13: error: ‘ShowErrorMsg’ was not declared in this scope
+  266 |             ShowErrorMsg("No camera selected or camera not opened", 0);
+      |             ^~~~~~~~~~~~
+../mainwindow.cpp:270:9: error: ‘CMvCamera’ was not declared in this scope
+  270 |         CMvCamera* pCurrentCamera = m_vecCameras[currentIndex];
+      |         ^~~~~~~~~
+../mainwindow.cpp:270:20: error: ‘pCurrentCamera’ was not declared in this scope
+  270 |         CMvCamera* pCurrentCamera = m_vecCameras[currentIndex];
+      |                    ^~~~~~~~~~~~~~
+../mainwindow.cpp:270:37: error: ‘m_vecCameras’ was not declared in this scope
+  270 |         CMvCamera* pCurrentCamera = m_vecCameras[currentIndex];
+      |                                     ^~~~~~~~~~~~
+../mainwindow.cpp:280:13: error: ‘MV_OK’ was not declared in this scope
+  280 |         if (MV_OK != nRet)
+      |             ^~~~~
+../mainwindow.cpp:282:13: error: ‘ShowErrorMsg’ was not declared in this scope
+  282 |             ShowErrorMsg("Set Exposure Time Fail", nRet);
+      |             ^~~~~~~~~~~~
+../mainwindow.cpp: In constructor ‘MainWindow::MainWindow(QWidget*)’:
+../mainwindow.cpp:286:13: error: ‘m_stDevList’ was not declared in this scope
+  286 |     memset(&m_stDevList, 0, sizeof(MV_CC_DEVICE_INFO_LIST));
+      |             ^~~~~~~~~~~
+../mainwindow.cpp:286:36: error: ‘MV_CC_DEVICE_INFO_LIST’ was not declared in this scope
+  286 |     memset(&m_stDevList, 0, sizeof(MV_CC_DEVICE_INFO_LIST));
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~
+../mainwindow.cpp:287:5: error: ‘m_bGrabbing’ was not declared in this scope
+  287 |     m_bGrabbing = false;
+      |     ^~~~~~~~~~~
+../mainwindow.cpp:292:9: error: ‘setupSerialPort’ was not declared in this scope
+  292 |         setupSerialPort();
+      |         ^~~~~~~~~~~~~~~
+../mainwindow.cpp: In destructor ‘virtual MainWindow::~MainWindow()’:
+../mainwindow.cpp:301:28: error: ‘m_vecCameras’ was not declared in this scope
+  301 |     for (size_t i = 0; i < m_vecCameras.size(); i++) {
+      |                            ^~~~~~~~~~~~
+../mainwindow.cpp:309:5: error: ‘m_serialRunning’ was not declared in this scope
+  309 |     m_serialRunning = false;
+      |     ^~~~~~~~~~~~~~~
+../mainwindow.cpp:310:9: error: ‘m_serialThread’ was not declared in this scope
+  310 |     if (m_serialThread.joinable()) {
+      |         ^~~~~~~~~~~~~~
+../mainwindow.cpp:315:5: error: ‘m_rs422Controller’ was not declared in this scope
+  315 |     m_rs422Controller.closeSerialPort();
+      |     ^~~~~~~~~~~~~~~~~
+../mainwindow.cpp:316:12: error: ‘wideCamera’ was not declared in this scope
+  316 |     delete wideCamera;
+      |            ^~~~~~~~~~
+../mainwindow.cpp:317:12: error: ‘narrowCamera’ was not declared in this scope
+  317 |     delete narrowCamera;
+      |            ^~~~~~~~~~~~
+../mainwindow.cpp: At global scope:
+../mainwindow.cpp:321:6: error: no declaration matches ‘void MainWindow::start()’
+  321 | void MainWindow::start() {
+      |      ^~~~~~~~~~
+../mainwindow.cpp:321:6: note: no functions named ‘void MainWindow::start()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:431:6: error: no declaration matches ‘void MainWindow::mousePressEvent(QMouseEvent*)’
+  431 | void MainWindow::mousePressEvent(QMouseEvent *event) {
+      |      ^~~~~~~~~~
+../mainwindow.cpp:431:6: note: no functions named ‘void MainWindow::mousePressEvent(QMouseEvent*)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:461:6: error: no declaration matches ‘void MainWindow::setupSerialPort()’
+  461 | void MainWindow::setupSerialPort()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:461:6: note: no functions named ‘void MainWindow::setupSerialPort()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:476:6: error: no declaration matches ‘void MainWindow::serialReadLoop()’
+  476 | void MainWindow::serialReadLoop()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:476:6: note: no functions named ‘void MainWindow::serialReadLoop()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:494:6: error: no declaration matches ‘void MainWindow::processSerialCommand(const std::vector<unsigned char>&)’
+  494 | void MainWindow::processSerialCommand(const std::vector<uint8_t>& command)
+      |      ^~~~~~~~~~
+../mainwindow.cpp:494:6: note: no functions named ‘void MainWindow::processSerialCommand(const std::vector<unsigned char>&)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:515:6: error: no declaration matches ‘void MainWindow::ShowErrorMsg(QString, unsigned int)’
+  515 | void MainWindow::ShowErrorMsg(QString csMessage, unsigned int nErrorNum)
+      |      ^~~~~~~~~~
+../mainwindow.cpp:515:6: note: no functions named ‘void MainWindow::ShowErrorMsg(QString, unsigned int)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:549:6: error: no declaration matches ‘void MainWindow::UpdateUI()’
+  549 | void MainWindow::UpdateUI() {
+      |      ^~~~~~~~~~
+../mainwindow.cpp:549:6: note: no functions named ‘void MainWindow::UpdateUI()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:579:6: error: no declaration matches ‘void MainWindow::showImage(const cv::Mat&, int)’
+  579 | void MainWindow::showImage(const cv::Mat& frame, int cameraIndex)
+      |      ^~~~~~~~~~
+../mainwindow.cpp:579:6: note: no functions named ‘void MainWindow::showImage(const cv::Mat&, int)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:602:6: error: no declaration matches ‘void MainWindow::rtsp(const cv::Mat&, int)’
+  602 | void MainWindow::rtsp(const cv::Mat& resized,int cameraIndex)
+      |      ^~~~~~~~~~
+../mainwindow.cpp:602:6: note: no functions named ‘void MainWindow::rtsp(const cv::Mat&, int)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:610:6: error: no declaration matches ‘void MainWindow::onTrackingModeToggled(bool)’
+  610 | void MainWindow::onTrackingModeToggled(bool checked) {
+      |      ^~~~~~~~~~
+../mainwindow.cpp:610:6: note: no functions named ‘void MainWindow::onTrackingModeToggled(bool)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:626:6: error: no declaration matches ‘void MainWindow::onFrameProcessed(cv::Mat)’
+  626 | void MainWindow::onFrameProcessed(cv::Mat frame) {
+      |      ^~~~~~~~~~
+../mainwindow.cpp:626:6: note: no functions named ‘void MainWindow::onFrameProcessed(cv::Mat)’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:650:6: error: no declaration matches ‘void MainWindow::onProcessingFinished()’
+  650 | void MainWindow::onProcessingFinished() {
+      |      ^~~~~~~~~~
+../mainwindow.cpp:650:6: note: no functions named ‘void MainWindow::onProcessingFinished()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:656:6: error: no declaration matches ‘void MainWindow::applyTheme()’
+  656 | void MainWindow::applyTheme()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:656:6: note: no functions named ‘void MainWindow::applyTheme()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:846:6: error: no declaration matches ‘void MainWindow::setupButtonIcons()’
+  846 | void MainWindow::setupButtonIcons()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:846:6: note: no functions named ‘void MainWindow::setupButtonIcons()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:869:6: error: no declaration matches ‘void MainWindow::setupStatusIndicators()’
+  869 | void MainWindow::setupStatusIndicators()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:869:6: note: no functions named ‘void MainWindow::setupStatusIndicators()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:892:6: error: no declaration matches ‘void MainWindow::updateStatusIndicators()’
+  892 | void MainWindow::updateStatusIndicators()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:892:6: note: no functions named ‘void MainWindow::updateStatusIndicators()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+../mainwindow.cpp:911:6: error: no declaration matches ‘void MainWindow::setupStatusBar()’
+  911 | void MainWindow::setupStatusBar()
+      |      ^~~~~~~~~~
+../mainwindow.cpp:911:6: note: no functions named ‘void MainWindow::setupStatusBar()’
+In file included from ../mainwindow.cpp:1:
+../mainwindow.h:26:7: note: ‘class MainWindow’ defined here
+   26 | class MainWindow : public QMainWindow
+      |       ^~~~~~~~~~
+make: *** [Makefile:455：main.o] 错误 1
+make: *** [Makefile:536：BYTETracker.o] 错误 1
+make: *** [Makefile:467：mainwindow.o] 错误 1

@@ -1,0 +1,111 @@
+#pragma once
+#include <QQueue>
+#include <thread>
+#include <mutex>
+#include "MvCamera.h"
+#include <opencv2/opencv.hpp>
+#include <opencv2/imgproc.hpp>
+#include "yolov10_tensorrt.h"
+#include <QObject>
+#include <condition_variable>
+#include <time.h>
+#include "BYTETracker.h"
+#include <filesystem>
+#include <QDir>
+#include "PelcoDControl.h"
+
+// 前置声明而不是直接包含
+    namespace GPIO {
+    enum class NumberingModes;
+    enum class Directions;
+    enum class Edge;
+
+    // 定义常用常量
+    extern const NumberingModes BOARD;
+    extern const NumberingModes BCM;
+    extern const Directions IN;
+    extern const Directions OUT;
+}
+
+
+class BusinessProcess : public QObject
+{
+    Q_OBJECT
+public:
+    enum CameraType { WIDE_FOV, NARROW_FOV };  // 大视野/小视野
+    enum TrackingMode {
+        DETECTION_ONLY,  // 仅检测
+        TRACKING         // 检测+跟踪
+    };
+
+    void setTrackingMode(TrackingMode mode) {
+        std::lock_guard<std::mutex> lock(m_modeMutex);
+        m_trackingMode = mode;
+        if (mode == DETECTION_ONLY) {
+            m_trackedId = -1;  // 退出跟踪时重置ID
+        }
+    }
+    explicit BusinessProcess(QObject* parent = nullptr);
+    explicit BusinessProcess(int cameraId, CameraType type, QObject* parent = nullptr);
+    ~BusinessProcess();
+    static void NarrowFOVDetectThread(BusinessProcess* p);
+    static void WideFOVDetectThread(BusinessProcess* p);
+    static void ImageCallBack(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser);
+    void startVideoProcessing(const std::string& videoPath);
+    void stopVideoProcessing();
+    // 添加激光头控制函数
+    void initializeLaser();
+    void turnOnLaser();
+    void turnOffLaser();
+    bool isLaserOn() const;
+
+public slots:
+    void handleMouseClick(int x, int y);  // 添加鼠标点击处理槽
+
+signals:
+    void finishCamera(const cv::Mat& frame, int cameraIndex);
+    void pushframe(const cv::Mat& frame, int cameraIndex);
+    // void switchToWideFOVSignal();
+    // void switchToNarrowFOVSignal();
+    void frameProcessed(cv::Mat frame);
+    void finished();
+private:
+    std::thread m_detectThread; // 统一线程变量，根据类型执行不同逻辑
+    std::thread m_videoThread;
+    bool m_isRuning;
+    QQueue<cv::Mat> imgQueue;
+    QQueue<cv::Mat> imgQueue1;
+    std::mutex imageMutex;
+    CameraType m_cameraType;
+    int m_cameraId;  // 相机ID
+
+    // 添加激光头控制相关的成员变量
+    int laserPin;           // 激光头控制引脚
+    bool laserInitialized;  // 激光头是否已初始化
+    bool laserState;        // 激光头当前状态
+
+    // 相机类型常量
+    static constexpr int CAMERA_WIDE = 0;
+    static constexpr int CAMERA_NARROW = 1;
+    int m_currentCameraId = CAMERA_WIDE; // 当前显示的相机ID
+
+    TrackingMode m_trackingMode = DETECTION_ONLY;
+    std::mutex m_modeMutex;
+
+
+    int m_trackedId = -1;  // 当前跟踪的目标ID
+    cv::Point m_clickedPoint = cv::Point(-1, -1);  // 鼠标点击位置
+    bool m_hasNewClick = false;  // 是否有新的点击事件
+    std::mutex m_clickMutex;  // 保护点击数据的互斥锁
+
+    std::mutex videoMutex;
+    void videoProcessingThread();
+
+    std::thread m_processingThread;
+    std::atomic<bool> m_running{false};
+    std::string m_videoPath;
+    // RTSP推流相关成员
+   // cv::VideoWriter m_rtspWriter;
+   // bool m_rtspInitialized = false;
+   // std::string m_rtspUrl = "appsrc ! videoconvert ! x264enc tune=zerolatency speed-preset=ultrafast ! rtspclientsink location=rtsp://192.168.1.100:8554/mystream";
+};

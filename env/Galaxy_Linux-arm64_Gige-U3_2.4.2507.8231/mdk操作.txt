@@ -1,0 +1,3 @@
+cd /home/moemil/208AGX3.0/env/Galaxy_Linux-arm64_Gige-U3_2.4.2507.8231/Galaxy_camera/bin
+ ./GxViewer_qt5 2>&1 | tee viewer_log.txt
+进入mdk界面->Open device->start acquision

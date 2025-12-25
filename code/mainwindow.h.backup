@@ -1,0 +1,115 @@
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include <QMainWindow>
+#include "MvCamera.h"
+#include <opencv2/opencv.hpp>
+#include "yolov10_tensorrt.h"
+#include <QObject>
+#include <condition_variable>
+#include"mybusinessprocess.h"
+#include <QButtonGroup>
+#include "RS422Control.h"
+#include <QMouseEvent>
+#include <QTransform>
+#include <QPainter>
+#include <QTimer>
+#include <QFileDialog>
+namespace Ui {
+class MainWindow;
+}
+
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = 0);
+    ~MainWindow();
+
+   void static __stdcall ImageCallBack(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser);
+  // void ImageCallBackInner(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInf);
+protected:
+   void mousePressEvent(QMouseEvent *event) override;  // 添加鼠标事件处理
+
+signals:
+   void sendimage(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo,void* pUser);
+
+private:
+   void UpdateUI();
+   void ShowErrorMsg(QString csMessage, unsigned int nErrorNum); // ch:显示错误信息窗口 | en: Show the window of error message
+   void start();
+private slots:
+    // void handleSwitchToWide();
+    // void handleSwitchToNarrow(); // 切换到窄视野
+    // void onModeToggled(bool checked); // 模式切换响应
+    void onTrackingModeToggled(bool checked);  // 跟踪模式切换槽函数
+    void showImage(const cv::Mat& frame, int cameraIndex);
+    void onProcessingFinished();
+    void onFrameProcessed(cv::Mat frame);
+    void rtsp(const cv::Mat& resized,int cameraIndex);
+
+private:
+    Ui::MainWindow *ui;
+    BusinessProcess* m_videoProcessor;
+    // QButtonGroup *modeGroup; // 保持按钮组指针
+    // bool m_isAutoMode = true;       // 新增模式状态
+
+    // 添加模式控制成员
+    QButtonGroup* m_trackModeGroup;  // 模式按钮组
+    bool m_isTrackingMode = false;   // 当前是否为跟踪模式
+
+    MV_CC_DEVICE_INFO_LIST  m_stDevList;   // ch:设备信息链表 | en:The list of device info
+    std::vector<CMvCamera*> m_vecCameras;       // 所有相机实例
+    std::vector<bool> m_vecGrabbingStatus; // 记录每个相机的采集状态
+    CMvCamera* m_pCurrentCamera = nullptr;      // 当前显示的相机
+    QImage m_currentImage;                      // 当前显示的画面
+    int m_nCurrentDisplayIndex ;                   // 当前选中相机的索引
+    bool                    m_bGrabbing;   // ch:是否开始抓图 | en:The flag of Grabbing
+    BusinessProcess* wideCamera;
+    BusinessProcess* narrowCamera;
+
+    RS422Controller m_rs422Controller;
+    std::thread m_serialThread;
+    bool m_serialRunning;
+
+    void setupSerialPort();  //422串口
+    void serialReadLoop();
+    void processSerialCommand(const std::vector<uint8_t>& command);
+
+    QPoint m_lastClickPos;  // 存储最后点击位置
+    bool m_hasClick = false;  // 是否有新的点击
+    QSize m_imageSize;  // 当前显示图像的原始尺寸
+    QSize m_labelSize;  // QLabel的显示尺寸
+    QTransform m_imageTransform;  // 图像缩放变换矩阵
+
+
+    // UI组件
+    QLabel* m_camStatusLed;
+    QLabel* m_modeStatusLed;
+
+    bool m_cameraActive;
+    void applyTheme();
+    void setupButtonIcons();
+    void setupStatusIndicators();
+    void updateStatusIndicators();
+    void setupStatusBar();
+
+// private:
+//     bool m_bIsRecording = false;
+//     std::atomic<bool> m_bStopRecording{false};
+//     std::thread m_recordThread;
+//     std::mutex m_recordMutex;
+//     std::condition_variable m_recordCond;
+//     std::deque<cv::Mat> m_tempBuffer;  // 临时存储录制期间的帧
+//     cv::VideoWriter m_videoWriter;
+
+// private slots:
+//     void onSaveVideoButtonClicked();
+
+// private:
+//     void saveVideoToFile(const std::string& filePath);
+//     std::string createVideoSaveDirectory();
+};
+
+#endif // MAINWINDOW_H
